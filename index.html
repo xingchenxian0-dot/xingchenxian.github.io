@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>点阵圣诞树</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: #111;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        canvas {
+            background: #000;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="tree"></canvas>
+    <script>
+        const canvas = document.getElementById('tree');
+        const ctx = canvas.getContext('2d');
+        canvas.width = 400;
+        canvas.height = 500;
+
+        const centerX = canvas.width / 2;
+        const colors = ['#ff0000','#00ff00','#ffd700','#ffffff','#00ffff','#ff69b4'];
+
+        // 画星星
+        function star(x, y, r) {
+            ctx.fillStyle = '#ffd700';
+            ctx.beginPath();
+            for (let i = 0; i < 5; i++) {
+                const ang = (i * 4 * Math.PI) / 5 - Math.PI / 2;
+                ctx.lineTo(x + Math.cos(ang) * r, y + Math.sin(ang) * r);
+            }
+            ctx.closePath();
+            ctx.fill();
+        }
+
+        // 画树
+        for (let layer = 0; layer < 8; layer++) {
+            const y = 80 + layer * 45;
+            const width = 20 + layer * 35;
+            for (let x = centerX - width; x < centerX + width; x += 8) {
+                if (Math.random() < 0.7) {
+                    ctx.fillStyle = colors[Math.floor(Math.random() * colors.length)];
+                    const r = Math.random() * 4 + 2;
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+        }
+
+        // 画星星
+        star(centerX, 40, 12);
+    </script>
+</body>
+</html>
